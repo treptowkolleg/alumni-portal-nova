@@ -1,0 +1,143 @@
+{% extends('base.html.twig') %}
+
+{% block body %}
+    <div class="pad border-bottom py-3">
+        <h2 class="h6 m-0 fw-normal text-muted">Gefundene Alumni</h2>
+
+        <p>
+            Du bist in {{ city.city|default("unbekannt") }}.
+        </p>
+
+        <div class="my-5">
+            {{ dump(city) }}
+        </div>
+
+        Schulen finden
+        <div class="mb-3">
+            <label for="plz" class="form-label">PLZ</label>
+            <input id="plz" type="text" class="form-control" placeholder="Postleitzahl" name="plz"
+                   hx-post="{{ path('api_school_find_by_plz') }}" hx-target="#schools"
+                   hx-trigger="keyup changed delay:500ms">
+        </div>
+        <div id="schools">
+            {{ include('school/ux/school_list.html.twig') }}
+        </div>
+    </div>
+
+    <div class="list-group list-group-flush" id="alumni-list">
+        {{ include('alumni/ux/index_filter.list_group_item.html.twig',{'path':'api_alumni_get', 'target':'#target'}) }}
+
+        <div id="target"></div>
+
+        {% for profile in profiles %}
+            {% if profile.school %}
+            <div class="list-group-item d-flex flex-column p-0">
+                <div class="accordion-item">
+                    <div class="accordion-header list-group-item-action py-3 pad" data-bs-toggle="collapse"
+                         data-bs-target="#{{ profile.id }}" aria-expanded="false" aria-controls="{{ profile.id }}"
+                         style="cursor: pointer">
+                        <div class="d-flex align-items-center">
+                            <img src="{{ asset('build/images/icons/avatar.png') }}" alt="Avatar von {{ profile.user.displayedName }}" class="rounded me-3"
+                                 style="width: 64px; height: 64px; object-fit: cover;">
+                            <div class="">
+                                <h6 class="mb-0">{{ profile.user.displayedName }}</h6>
+
+                                    <small class="text-muted">
+                                        {% if profile.type == enum('App\\Alumni\\Enum\\ProfileType').STUDENT %}
+                                            <i class="ti ti-school me-1 text-primary"></i>Abschluss
+                                        {% else %}
+                                            <i class="ti ti-chalkboard-teacher me-1 text-primary"></i>Lehrkraft bis
+                                        {% endif %}
+                                        {{ profile.outYear }}
+                                    </small>
+                                    <div class="text-primary small fw-bolder">
+                                        <span>{{ profile.school }}</span>
+                                    </div>
+
+                            </div>
+                        </div>
+                    </div>
+                    <div id="{{ profile.id }}" class="accordion-collapse collapse" data-bs-parent="#alumni-list">
+                        <div class="accordion-body py-3 pad border-secondary">
+
+                            {% if app.user and app.user == profile.user %}
+                            <a href="#" class="btn btn-sm btn-outline-light text-dark mb-1"><i
+                                        class="ti ti-edit text-primary me-2"></i>Status bearbeiten</a>
+                            {% endif %}
+                            {% if profile.statusUpdates.count > 0 %}
+                                <p class="bg-white border-secondary border rounded fst-italic p-3">
+                                    "{{ profile.statusUpdates.last.label }}"
+                                </p>
+                            {% endif %}
+
+                            <div class="d-flex align-items-center">
+                                {% if app.user and app.user == profile.user %}
+                                <a href="#" class="btn btn-outline-light text-dark me-auto"><i
+                                            class="ti ti-user text-primary me-2"></i>Du</a>
+                                    {% else %}
+                                        <a href="#" class="btn btn-outline-light text-dark me-auto"><i
+                                                    class="ti ti-star text-warning me-2"></i>Folgen</a>
+                                {% endif %}
+                                <a href="#" class="btn btn-outline-light text-dark me-1"><i
+                                            class="ti ti-school text-primary me-2"></i>Profil</a>
+                                <div class="dropdown">
+                                    <button class="btn btn-outline-light text-dark dropdown-toggle" type="button"
+                                            data-bs-toggle="dropdown" aria-expanded="false">
+                                        <i class="ti ti-building text-primary me-2"></i>Schulen
+                                    </button>
+                                    <ul class="dropdown-menu dropdown-menu-end">
+                                        {% for sec_profile in profile.user.alumniProfiles|sort((a, b) => a.school <=> b.school) %}
+                                            {% if sec_profile.school %}
+                                                <li><a class="dropdown-item" href="#">{{ sec_profile.school }}</a></li>
+                                            {% endif %}
+                                        {% endfor %}
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+        {% endfor %}
+        <div class="list-group-item d-flex flex-column p-0">
+            <div class="accordion-item">
+                <div class="accordion-header list-group-item-action py-3 pad" data-bs-toggle="collapse"
+                     data-bs-target="#a3" aria-expanded="false" aria-controls="a3" style="cursor: pointer">
+                    <div class="d-flex align-items-center">
+                        <img src="{{ asset('img/ben.jpg') }}" alt="Ben" class="rounded me-3"
+                             style="width: 64px; height: 64px; object-fit: cover;">
+                        <div class="">
+                            <h6 class="mb-0">Benjamin Wagner</h6>
+                            <small class="text-muted"><i class="ti ti-chalkboard-teacher me-1 text-primary"></i>Lehrkraft
+                                bis 2024</small>
+                            <div class="text-primary small fw-bolder">Treptow-Kolleg Berlin</div>
+                        </div>
+                    </div>
+                </div>
+                <div id="a3" class="accordion-collapse collapse" data-bs-parent="#alumni-list">
+                    <div class="accordion-body py-3 pad border-bottom border-secondary">
+                        <small class="mb-1 rounded text-bg-light fw-normal badge"><i
+                                    class="ti ti-clock text-primary me-1"></i>vor 2 Tagen</small>
+                        <p class="text-bg-light border-secondary rounded fst-italic p-3">
+                            "Ich bin heute echt gut gelaunt und genieße das Wetter."
+                        </p>
+                        <div class="d-flex align-items-center">
+                            <a href="#" class="btn btn-outline-light text-dark me-auto"><i
+                                        class="ti ti-star-filled text-warning me-2"></i>Kenne ich</a>
+                            <a href="#" class="btn btn-outline-light text-dark me-1"><i
+                                        class="ti ti-school text-primary me-2"></i>Profil</a>
+                            <a href="#" class="btn btn-outline-light text-dark"><i
+                                        class="ti ti-building text-primary me-2"></i>Schule</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="pad py-3">
+        <a href="#" class="btn btn-primary w-100"><i class="ti ti-refresh me-2"></i>mehr laden</a>
+    </div>
+{% endblock %}

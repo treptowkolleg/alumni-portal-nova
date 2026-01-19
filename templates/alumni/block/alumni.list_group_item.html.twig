@@ -1,0 +1,48 @@
+{% for profile in profiles %}
+    <div class="list-group-item d-flex flex-column p-0">
+        <div class="accordion-item">
+            <div class="accordion-header list-group-item-action py-3 pad" data-bs-toggle="collapse" data-bs-target="#{{ profile.id }}" aria-expanded="false" aria-controls="{{ profile.id }}" style="cursor: pointer">
+                <div class="d-flex align-items-center">
+                    <img src="{{ asset('img/ben.jpg') }}" alt="Ben" class="rounded me-3" style="width: 64px; height: 64px; object-fit: cover;">
+                    <div class="">
+                        <h6 class="mb-0">{{ profile.user.displayedName }}</h6>
+                        {% if profile.isStudent %}
+                            <small class="text-muted"><i class="ti ti-school me-1 text-primary"></i>Abschluss {{ profile.end }}</small>
+                            {% else %}
+                                <small class="text-muted"><i class="ti ti-chalkboard-teacher me-1 text-primary"></i>Lehrkraft bis {{ profile.end }}</small>
+                        {% endif %}
+                        <div class="text-primary small fw-bolder">{{ profile.school }}</div>
+                    </div>
+                </div>
+            </div>
+            <div id="{{ profile.id }}" class="accordion-collapse collapse" data-bs-parent="#alumni-list">
+                <div class="accordion-body py-3 pad border-bottom border-secondary">
+                    {% if profile.profileUpdates.count > 0 %}
+                        <small class="mb-1 rounded text-bg-light fw-normal badge"><i class="ti ti-clock text-primary me-1"></i>{{ profile.profileUpdates.last.created|ago }}</small>
+                        <p class="text-bg-light border-secondary rounded fst-italic p-3">
+                            "{{ profile.profileUpdates.last.content }}"
+                        </p>
+                    {% endif %}
+                    <div class="d-flex align-items-center">
+                        <a href="#" class="btn btn-outline-light text-dark me-auto"><i class="ti ti-star text-warning me-2"></i>Kenne ich</a>
+                        <a href="#" class="btn btn-outline-light text-dark me-1"><i class="ti ti-school text-primary me-2"></i>Profil</a>
+                        {% if profile.user.profiles.count > 0 %}
+                            <div class="dropdown">
+                                <button class="btn btn-outline-light text-dark dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    <i class="ti ti-building text-primary me-2"></i>Schulen
+                                </button>
+                                <ul class="dropdown-menu dropdown-menu-end">
+                                    {% for item in profile.user.profiles %}
+                                        <li><a class="dropdown-item" href="#">{{ item.school }}</a></li>
+                                    {% endfor %}
+                                </ul>
+                            </div>
+                            {% else %}
+                                <a href="#" class="btn btn-outline-light text-dark"><i class="ti ti-building text-primary me-2"></i>Schule</a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endfor %}

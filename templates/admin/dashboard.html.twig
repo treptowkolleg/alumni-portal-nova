@@ -1,0 +1,114 @@
+{% extends '@!EasyAdmin/layout.html.twig' %}
+
+{% block content_title %}Alumni-Portal Management{% endblock %}
+
+
+{% block main %}
+    <div class="row row-cols-1 row-cols-4 g-3">
+
+        <div class="col-12">
+            <div class="card card-body bg-white">
+                <div class="d-flex flex-wrap gap-2">
+                    <a href="{{ blog_new }}" class="btn btn-success"><i class="ti ti-plus me-1"></i>Beitrag erstellen</a>
+                    <a href="{{ user_index }}" class="btn btn-secondary"><i class="ti ti-calendar-plus me-1"></i>Event erstellen</a>
+                    <a href="{{ user_index }}" class="btn btn-secondary"><i class="ti ti-plus me-1"></i>Stelle anbieten</a>
+                    <a href="{{ user_index }}" class="ms-auto btn btn-secondary"><i class="ti ti-mail-plus me-1"></i>Newsletter erstellen</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col">
+            <div class="card card-body bg-white">
+                <h4 class="card-title">Benutzer</h4>
+                <div class="display-3" style="color: var(--color-blue)">{{ users }}</div>
+                <div class="d-flex flex-wrap gap-1">
+                    <a href="{{ user_index }}" class="btn btn-secondary"><i class="ti ti-users me-1"></i>Alle Benutzer</a>
+                    <a href="{{ user_create }}" class="btn btn-link"><i class="ti ti-user-plus me-1"></i>erstellen</a>
+                </div>
+            </div>
+        </div>
+        <div class="col">
+            <div class="card card-body bg-white">
+                <h4 class="card-title">Alumni-Profile</h4>
+                <div class="display-3" style="color: var(--color-blue)">{{ alumni }}</div>
+                <div class="d-flex flex-wrap gap-1">
+                    <a href="{{ user_index }}" class="btn btn-secondary"><i class="ti ti-school me-1"></i>Alle Profile</a>
+                    <a href="{{ user_create }}" class="btn btn-link"><i class="ti ti-plus me-1"></i>erstellen</a>
+                </div>
+            </div>
+        </div>
+        <div class="col">
+            <div class="card card-body bg-white">
+                <h4 class="card-title">Schulen</h4>
+                <div class="display-3" style="color: var(--color-blue)">{{ schools }}</div>
+                <div class="d-flex flex-wrap gap-1">
+                    <a href="{{ user_index }}" class="btn btn-secondary"><i class="ti ti-building me-1"></i>Alle Schulen</a>
+                    <a href="{{ user_create }}" class="btn btn-link"><i class="ti ti-plus me-1"></i>erstellen</a>
+                </div>
+            </div>
+        </div>
+        <div class="col">
+            <div class="card card-body bg-white">
+                <h4 class="card-title">Hochschulen</h4>
+                <div class="display-3" style="color: var(--color-blue)">{{ unis }}</div>
+                <div class="d-flex flex-wrap gap-1">
+                    <a href="{{ user_index }}" class="btn btn-secondary"><i class="ti ti-building me-1"></i>Alle Hochschulen</a>
+                    <a href="{{ user_create }}" class="btn btn-link"><i class="ti ti-plus me-1"></i>erstellen</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12">
+            <div class="card bg-white">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h4 class="card-title">Zugriffsstatistiken</h4>
+                        <div class="d-flex gap-2">
+                            <label>
+                                <select class="form-select form-select-sm">
+                                    <option>März</option>
+                                    <option>April</option>
+                                    <option>Mai</option>
+                                    <option>Juni</option>
+                                    <option>Juli</option>
+                                </select>
+                            </label>
+                            <label>
+                                <select class="form-select form-select-sm">
+                                    <option>2024</option>
+                                    <option>2025</option>
+                                    <option>2026</option>
+                                </select>
+                            </label>
+                        </div>
+                    </div>
+                    <ul class="nav nav-pills" role="tablist">
+                        <li class="nav-item">
+                            <a class="nav-link active" aria-current="page"  data-bs-toggle="tab" href="#a">Eindeutige Besucher</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" data-bs-toggle="tab" href="#b">Verdächtige Zugriffe</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" data-bs-toggle="tab" href="#c">Fehler</a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="card-body border-top">
+                    <div class="tab-content">
+                        <div class="tab-pane active" id="a">
+                            <div class="ratio ratio-21x9">
+                                <canvas id="acquisitions"></canvas>
+                            </div>
+                        </div>
+                        <div class="tab-pane" id="b">
+                            B
+                        </div>
+                        <div class="tab-pane" id="c">
+                            C
+                        </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

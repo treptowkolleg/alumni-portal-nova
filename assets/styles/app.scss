@@ -1,0 +1,290 @@
+
+$font-prefix: "~@ibm/plex";
+@import '~@ibm/plex/scss/sans/index';
+@import "~@ibm/plex/scss/mono/index";
+
+$font-family-base: 'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif;
+$font-weight-base: 500;
+
+$blue: rgb(41, 74, 112);
+
+$systemBlue:	rgba( 41, 74, 112,1);
+$systemGreen:	rgba( 52,199, 89,1);
+$systemIndigo:	rgba( 88, 86,214,1);
+$systemOrange:	rgba(255,149,  0,1);
+$systemPink:	rgba(255, 45, 85,1);
+$systemPurple:	rgba(175, 82,222,1);
+$systemRed:	    rgba(255, 59, 48,1);
+$systemTeal:	rgba( 90,200,250,1);
+$systemYellow:	rgba(255,204,  0,1);
+
+$systemGray:	rgba(142,142,147,1);
+$systemGray2:	rgba(174,174,178,1);
+$systemGray3:	rgba(199,199,204,1);
+$systemGray4:	rgba(209,209,214,1);
+$systemGray5:	rgba(229,229,234,1);
+$systemGray6:	rgba(242,242,247,1);
+
+$clear: 		rgba(  0,  0,  0,0);
+$full-black:	rgba( 8, 8, 12,1);
+$black:		    rgba( 54, 54, 54,1);
+$white:		    rgba(255,255,255,1);
+
+$body-bg:       $white;
+$body-color:    rgba($black,.9);
+
+$list-group-hover-bg: $systemGray6;
+$list-group-active-bg: $systemGray6;
+$dropdown-link-hover-bg: $systemGray6;
+
+@import "~bootstrap/scss/functions";
+@import "~bootstrap/scss/variables";
+
+
+$theme-colors: (
+        "primary":    $systemBlue,
+        "secondary":  $systemGray5,
+        "success":    $systemGreen,
+        "warning":    $systemOrange,
+        "danger":     $systemRed,
+        "info":       $systemTeal,
+        "light":      $systemGray6,
+        "dark":       $black,
+        "black":       $full-black,
+        "white":      $white,
+);
+
+$gray-100: $systemGray;
+$gray-200: $systemGray2;
+$gray-300: $systemGray3;
+$gray-400: $systemGray4;
+$gray-500: $systemGray5;
+$gray-600: $systemGray6;
+$gray-700: $systemGray6; // wenn vorhanden
+$gray-800: $systemGray6; // wenn vorhanden
+$gray-900: $systemGray6; // wenn vorhanden
+
+@import "~bootstrap/scss/maps";
+@import "~bootstrap/scss/mixins";
+@import "~bootstrap/scss/root";
+
+@import "~bootstrap/scss/utilities";
+@import "~bootstrap/scss/helpers";
+@import "~bootstrap/scss/reboot";
+@import "~bootstrap/scss/type";
+@import "~bootstrap/scss/images";
+@import "~bootstrap/scss/containers";
+@import "~bootstrap/scss/grid";
+@import "~bootstrap/scss/tables";
+@import "~bootstrap/scss/forms";
+@import "~bootstrap/scss/buttons";
+@import "~bootstrap/scss/transitions";
+@import "~bootstrap/scss/dropdown";
+@import "~bootstrap/scss/button-group";
+@import "~bootstrap/scss/nav";
+@import "~bootstrap/scss/navbar";
+@import "~bootstrap/scss/card";
+@import "~bootstrap/scss/breadcrumb";
+@import "~bootstrap/scss/pagination";
+@import "~bootstrap/scss/badge";
+@import "~bootstrap/scss/alert";
+@import "~bootstrap/scss/progress";
+@import "~bootstrap/scss/list-group";
+@import "~bootstrap/scss/close";
+@import "~bootstrap/scss/toasts";
+@import "~bootstrap/scss/modal";
+@import "~bootstrap/scss/tooltip";
+@import "~bootstrap/scss/popover";
+@import "~bootstrap/scss/carousel";
+@import "~bootstrap/scss/spinners";
+@import "~bootstrap/scss/bootstrap-utilities";
+
+
+@import "~select2";
+@import "~select2-bootstrap-5-theme/dist/select2-bootstrap-5-theme.min.css";
+@import "~@tabler/icons-webfont/dist/tabler-icons";
+
+
+
+.container {
+    max-width: 800px;
+}
+
+label{
+    display: none;
+}
+
+body {
+    font-optical-sizing: auto;
+    font-weight: 300;
+    font-style: normal;
+    font-variation-settings: "wdth" 100;
+    padding-bottom: 5rem;
+}
+
+
+.icon-link > .bi {
+    width: .75em;
+    height: .75em;
+}
+
+/*
+ * Custom translucent site header
+ */
+
+input[type="search"]::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+.form-control, select, .btn-light{
+    background-color: rgba(255,255,255,.6)!important;
+}
+
+.select2-selection {
+    box-shadow: none!important;
+    border-color: var(--bs-gray-300)!important;
+}
+
+.select2-dropdown{
+    border-color: var(--bs-gray-300)!important;
+}
+
+.select2-results__options > li {
+    margin: .25rem .75rem;
+    border-radius: var(--bs-border-radius);
+    font-size: .8rem!important;
+}
+
+.select2-container--bootstrap-5 .select2-selection--multiple .select2-selection__rendered .select2-selection__choice {
+    display: flex!important;
+}
+
+
+.select2-results__options {
+    padding-bottom: .25rem!important;
+}
+
+.select2-results__option--highlighted {
+    background-color: $systemGray6!important;
+}
+
+.select2-results__option--selected {
+    background-color: $systemBlue!important;
+}
+
+.no-search .select2-search {
+    display:none
+}
+
+.btn-light{
+    color: var(--bs-gray-700);
+    border: none;
+    font-weight: normal!important;
+}
+
+.btn-light:focus:not(.active-button){
+    color: var(--bs-gray-700)!important;
+}
+
+.site-header{
+    background-color: rgba(255,255,255, 1)!important;
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    backdrop-filter: saturate(180%) blur(20px);
+}
+
+.site-header a {
+    color: #8e8e8e;
+    transition: color .15s ease-in-out;
+}
+.site-header a:hover {
+    color: #333;
+    text-decoration: none;
+}
+
+.flex-equal > * {
+    flex: 1;
+}
+@media (min-width: 768px) {
+    .flex-md-equal > * {
+        flex: 1;
+    }
+}
+
+
+
+/**
+Navbar
+ */
+
+.nav-link.active {
+    color: #294a70 !important;
+}
+
+#navbar-bottom {
+    transition: transform 0.3s cubic-bezier(0.4, 0.0, 0.2, 1);
+}
+
+/**
+Top_filter
+ */
+.collapse-box {
+    overflow: hidden;
+    width: 100%;
+    max-height: 0;
+    transition: all 0.3s cubic-bezier(0.4, 0.0, 0.2, 1);
+}
+
+
+.slide-container {
+    overflow: hidden;
+    position: relative;
+    transition: all 0.3s cubic-bezier(0.4, 0.0, 0.2, 1);
+    width: 100%;
+}
+
+@supports(padding: max(0px)) {
+    .pad {
+        padding-left: max(1rem, env(safe-area-inset-left));
+        padding-right: max(1rem, env(safe-area-inset-right));
+    }
+
+    .pad-0 {
+        padding-left: env(safe-area-inset-left);
+        padding-right: env(safe-area-inset-right);
+    }
+}
+
+#sliderWrapper {
+    display: flex;
+    transition: transform 0.3s cubic-bezier(0.4, 0.0, 0.2, 1);
+    width: 100%;
+}
+
+.accordion-body{
+    transition: transform 0.3s cubic-bezier(0.4, 0.0, 0.2, 1)!important;
+}
+
+.transition-slide {
+    flex: 0 0 100%; /* Jede Slide genau 100% der Breite */
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+.transition-slide > div {
+    flex: 0 0 100%;
+}
+
+.active-button {
+    color: var(--bs-black);
+    font-weight: 500!important;
+}
+
+
+input:focus, select:focus {
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+
+

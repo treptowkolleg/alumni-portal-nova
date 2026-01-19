@@ -1,0 +1,105 @@
+{% extends('base.html.twig') %}
+
+{% block body %}
+    <div class="pad border-bottom py-3">
+        <h2 class="h6 m-0 fw-normal text-muted">Artikel und Pressemeldungen</h2>
+    </div>
+
+    <div class="list-group list-group-flush" id="blog-list">
+        <div class="list-group-item sticky-top pad site-header">
+            <div class="row row-cols-2 g-1">
+                <div class="col"><button class="btn btn-light w-100 slide-trigger" data-target="filters"><i class="ti ti-filter text-primary me-1"></i>Filtern</button></div>
+                <div class="col"><button class="btn btn-light w-100 slide-trigger" data-target="search"><i class="ti ti-search text-primary me-1"></i>Finden</button></div>
+            </div>
+            <form
+                    class="slide-container overflow-hidden position-relative"
+                    style="height: auto;"
+            >
+                <div id="sliderWrapper" class="d-flex transition-slide">
+                    <div id="filters" class="">
+                        <div class="row row-cols-2 g-1 pt-2">
+                            <div class="col-7">
+                                <select class="form-select select-single" name="category" aria-label="Filter">
+                                    <option selected>Alle Kategorien</option>
+                                    <option value="1">Bildung</option>
+                                    <option value="2">Politik</option>
+                                    <option value="3">Wissenschaft</option>
+                                </select>
+                            </div>
+                            <div class="col-5">
+                                <select class="form-select select-single" name="type" aria-label="Jahrgang">
+                                    <option selected>Alle Typen</option>
+                                    <option value="1">Blog</option>
+                                    <option value="2">Erfahrungsbericht</option>
+                                    <option value="3">Interview</option>
+                                    <option value="3">Mitteilung</option>
+                                    <option value="4">Podcast</option>
+                                    <option value="4">Pressemeldung</option>
+                                </select>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div id="search" class="">
+                        <div class="row  g-1 pt-2">
+                            <div class="col-12">
+                                <div class="position-relative">
+                                    <input type="search" class="form-control pe-5" name="search_query" placeholder="Suchbegriff" aria-label="Artikelsuche">
+                                    <button type="submit" class="btn btn-light bg-transparent position-absolute" style="right: 8px; top: 4px; padding: .25rem"><i class="ti ti-search"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <div class="list-group-item list-group-item-action d-flex flex-column pad py-3">
+            <h3 class="h6 mb-1">Zwischen Ebbe und Flut</h3>
+            <p class="">Ein Erfahrungsbericht</p>
+            <a href="#" class="mb-3">
+                <img src="{{ asset('img/b1.jpg') }}" class="img-fluid rounded" style="object-fit: cover" alt="">
+            </a>
+            <div class="d-flex align-items-center gap-1">
+                <div class="small">23.07.2025</div>
+                <a class="btn btn-sm btn-outline-light text-dark">Blog</a>
+                <a class="btn btn-sm btn-outline-light text-dark">Politik</a>
+                <a class="btn btn-sm btn-outline-light text-dark">BWA</a>
+            </div>
+        </div>
+
+        <div class="list-group-item list-group-item-action d-flex flex-column pad py-3">
+            <h3 class="h6 mb-1">Zwischen Ebbe und Flut</h3>
+            <p class="">Ein Erfahrungsbericht</p>
+            <a href="#" class="mb-3">
+                <img src="{{ asset('img/b2.jpg') }}" class="img-fluid rounded" style="object-fit: cover" alt="">
+            </a>
+            <div class="d-flex align-items-center gap-1">
+                <div class="small">23.07.2025</div>
+                <a class="btn btn-sm btn-outline-light text-dark">Blog</a>
+                <a class="btn btn-sm btn-outline-light text-dark">Politik</a>
+                <a class="btn btn-sm btn-outline-light text-dark">BWA</a>
+            </div>
+        </div>
+
+        <div class="list-group-item list-group-item-action d-flex flex-column pad py-3">
+            <h3 class="h6 mb-1">Zwischen Ebbe und Flut</h3>
+            <p class="">Ein Erfahrungsbericht</p>
+            <a href="#" class="mb-3">
+                <img src="{{ asset('img/b3.jpg') }}" class="img-fluid rounded" style="object-fit: cover" alt="">
+            </a>
+            <div class="d-flex align-items-center gap-1">
+                <div class="small">23.07.2025</div>
+                <a class="btn btn-sm btn-outline-light text-dark">Blog</a>
+                <a class="btn btn-sm btn-outline-light text-dark">Politik</a>
+                <a class="btn btn-sm btn-outline-light text-dark">BWA</a>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="pad py-3">
+        <a href="#" class="btn btn-primary w-100"><i class="ti ti-refresh me-2"></i>mehr laden</a>
+    </div>
+{% endblock %}

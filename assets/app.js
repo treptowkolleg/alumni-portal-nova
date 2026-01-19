@@ -1,10 +1,37 @@
-import './bootstrap.js';
-/*
- * Welcome to your app's main JavaScript file!
- *
- * This file will be included onto the page via the importmap() Twig function,
- * which should already be in your base.html.twig.
- */
-import './styles/app.css';
+// Styles
+import './styles/app.scss';
 
-console.log('This log comes from assets/app.js - welcome to AssetMapper! 🎉');
+// externe Libraries
+
+import 'select2';
+import 'htmx.org';
+
+// interne Libraries
+import Slider from './ux/slider.js';
+import Navbar from "./ux/navbar.js";
+
+// Jquery & Bootstrap
+const $ = require('jquery');
+const slider = new Slider();
+const navbar = new Navbar();
+require('bootstrap');
+
+
+// Main
+$(document).ready(function() {
+    navbar.init();
+    slider.init();
+    /*let $elements = $('.select-single').select2({
+        theme: 'bootstrap-5',
+        minimumResultsForSearch: 6,
+        multiple: false
+    });*/
+
+    $('.select-multiple').select2({
+        theme: 'bootstrap-5',
+        multiple: true,
+        tags: false,
+    });
+
+
+});

@@ -1,5 +1,29 @@
-controllers:
+alumni_controllers:
     resource:
-        path: ../src/Controller/
-        namespace: App\Controller
+        path: ../src/Alumni/Controller/
+        namespace: App\Alumni\Controller
+    type: attribute
+
+blog_controllers:
+    resource:
+        path: ../src/Blog/Controller/
+        namespace: App\Blog\Controller
+    type: attribute
+
+security_controllers:
+    resource:
+        path: ../src/Security/Controller/
+        namespace: App\Security\Controller
+    type: attribute
+
+school_controllers:
+    resource:
+        path: ../src/School/Controller/
+        namespace: App\School\Controller
+    type: attribute
+
+user_controllers:
+    resource:
+        path: ../src/User/Controller/
+        namespace: App\User\Controller
     type: attribute

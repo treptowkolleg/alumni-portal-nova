@@ -1,0 +1,81 @@
+{% extends '@!EasyAdmin/layout.html.twig' %}
+
+{% block content_title %}Beitragsübersicht{% endblock %}
+
+{% block main %}
+    <div class="row row-cols-1 row-cols-3 g-3">
+
+        <div class="col-12">
+            <div class="card card-body bg-white">
+                <div class="d-flex flex-wrap gap-2">
+                    <a href="{{ blog_new }}" class="btn btn-success"><i class="ti ti-plus me-1"></i>Beitrag erstellen</a>
+                    <a href="{{ blog_index }}" class="btn btn-secondary"><i class="ti ti-article me-1"></i>Alle Beiträge anzeigen</a>
+                </div>
+            </div>
+        </div>
+
+        {% for workflow, count in counts %}
+            <div class="col">
+                <div class="card card-body bg-white">
+                    <h4 class="card-title">{{ workflow|trans }}</h4>
+                    <div class="display-3" style="color: var(--color-blue)">{{ count }}</div>
+                </div>
+            </div>
+        {% endfor %}
+
+        <div class="col-12">
+            <div class="card bg-white">
+                <div class=" card-body">
+                    <h4 class="card-title">Zurückgestellte Beiträge</h4>
+                </div>
+
+                <table class="clean-table">
+                    <thead>
+                    <tr>
+                        <th>Nr.</th>
+                        <th>Titel</th>
+                        <th>Workflow</th>
+                        <th>Erstellt</th>
+                        <th>Aktualisiert</th>
+                        <th></th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    {% for post in posts %}
+                        <tr>
+                            <td>{{ post.id }}</td>
+                            <td>{{ post.label }}</td>
+                            <td>{{ post.workflow.value|trans }}</td>
+                            <td>{{ post.created|ago }}</td>
+                            <td>{{ post.updated|ago }}</td>
+                            <td>
+                                <div class="d-flex align-items-center justify-content-end gap-2">
+                                    <a href="{{ ea_url()
+                                        .setController('App\\Blog\\Admin\\BlogPostCrud')
+                                        .setAction('edit')
+                                        .setEntityId(post.id)
+                                    }}" class="btn btn-secondary"><i class="ti ti-pencil me-1"></i>Überarbeiten</a>
+                                    <a href="{{ ea_url()
+                                        .setController('App\\Blog\\Admin\\BlogPostCrud')
+                                        .setAction('detail')
+                                        .setEntityId(post.id)
+                                    }}" class="action-detail"><i class="ti ti-eye me-1"></i>Anzeigen</a>
+                                </div>
+                            </td>
+                        </tr>
+                    {% else %}
+                        <tr>
+                            <td colspan="6" class="text-center">Keine zurückgestellten Beiträge vorhanden</td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+
+                <div class=" card-body">
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+{% endblock %}

@@ -1,0 +1,130 @@
+
+$font-prefix: "~@ibm/plex";
+@import '~@ibm/plex/scss/sans/index';
+@import "~@ibm/plex/scss/mono/index";
+
+$font-family-base: 'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif;
+$font-weight-base: 500;
+
+$blue: rgb(41, 74, 112);
+
+
+$systemGreen:	rgba( 52,199, 89,1);
+$systemIndigo:	rgba( 88, 86,214,1);
+$systemOrange:	rgba(255,149,  0,1);
+$systemPink:	rgba(255, 45, 85,1);
+$systemPurple:	rgba(175, 82,222,1);
+$systemRed:	    rgba(255, 59, 48,1);
+$systemTeal:	rgba( 90,200,250,1);
+$systemYellow:	rgba(255,204,  0,1);
+
+$systemGray:	rgba(142,142,147,1);
+$systemGray2:	rgba(174,174,178,1);
+$systemGray3:	rgba(199,199,204,1);
+$systemGray4:	rgba(209,209,214,1);
+$systemGray5:	rgba(229,229,234,1);
+$systemGray6:	rgba(242,242,247,1);
+
+$clear: 		rgba(  0,  0,  0,0);
+$full-black:	rgba( 8, 8, 12,1);
+$black:		    rgba( 54, 54, 54,1);
+$white:		    rgba(255,255,255,1);
+
+$body-bg:       $white;
+$body-color:    rgba($black,.9);
+
+$list-group-hover-bg: $systemGray6;
+$list-group-active-bg: $systemGray6;
+$dropdown-link-hover-bg: $systemGray6;
+
+.sidebar-wrapper {
+  top: 0;
+  height: calc(100vh - 100px);
+  box-sizing: border-box;
+  position: sticky;
+}
+
+.nav-pills .nav-link {
+  color: $blue;
+}
+
+.nav-pills .nav-link.active {
+  background-color: $blue;
+}
+
+.clean-table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+.clean-table th,
+.clean-table td {
+  padding: 8px 12px;
+  text-align: left;
+}
+
+.clean-table th {
+  color: $blue;
+}
+
+.clean-table tr {
+  border-bottom: 1px solid $systemGray3;
+}
+
+.clean-table tr th:first-child, .clean-table tr td:first-child {
+  padding-left: 1rem;
+}
+
+.clean-table tr th:last-child, .clean-table tr td:last-child {
+  padding-right: 1rem;
+}
+
+/* letzte Zeile ohne Border */
+.clean-table tbody tr:last-child {
+  border-bottom: none;
+}
+
+.clean-table tbody tr:hover {
+  background-color: $systemGray6;
+}
+
+.main-content {
+  padding-bottom: 100px;
+}
+
+
+@import "~@tabler/icons-webfont/dist/tabler-icons";
+
+:root {
+  --wp-systemBlue: rgba( 41, 74, 112,1);
+  --wp-systemBlueLight: rgba( 41, 74, 112,.8);
+  --wp-systemGray6:	rgba(242,242,247,1);
+  --wp-systemGray5:	rgba(229,229,234,1);
+  --wp-systemGray4:	rgba(209,209,214,1);
+
+  --color-blue: var(--wp-systemBlue);
+
+  --color-primary: var(--color-blue);
+
+  --link-color: var(--wp-systemBlueLight);
+  --link-hover-color: var(--wp-systemBlue);
+
+
+  --font-family-base: 'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif;
+
+  --form-type-check-input-checked-bg: var(--color-primary);
+  --form-switch-checked-bg:var(--color-primary);
+
+  --resize-handler-hover-bg: var(--color-primary);
+  --sidebar-bg: var(--wp-systemGray5);
+  --body-bg: var(--wp-systemGray6);
+  --sidebar-menu-active-item-bg: var(--wp-systemGray6);
+  --table-hover-cell-bg: var(--wp-systemGray5);
+  --table-selected-cell-bg: var(--wp-systemGray5);
+  --secondary-bg: var(--wp-systemGray5);
+  --tertiary-bg: var(--wp-systemGray4);
+  --primary-bg: var(--wp-systemGray6);
+  --responsive-header-bg: var(--wp-systemGray6);
+
+  --dropdown-settings-active-item-shadow: inset 0 0 0 1px var(--color-primary);
+}

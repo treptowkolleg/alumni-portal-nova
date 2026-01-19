@@ -1,0 +1,110 @@
+<div class="list-group-item sticky-top pad site-header">
+    <div class="row row-cols-3 g-1">
+        <div class="col">
+            <button class="btn btn-light w-100 slide-trigger" data-target="filters"><i
+                        class="ti ti-filter text-primary me-1"></i>Filtern
+            </button>
+        </div>
+        <div class="col">
+            <button class="btn btn-light w-100 slide-trigger" data-target="sort"><i
+                        class="ti ti-arrows-sort text-primary me-1"></i>Ordnen
+            </button>
+        </div>
+        <div class="col">
+            <button class="btn btn-light w-100 slide-trigger" data-target="search"><i
+                        class="ti ti-search text-primary me-1"></i>Finden
+            </button>
+        </div>
+    </div>
+
+    <div class="slide-container overflow-hidden position-relative" style="height: auto;">
+        <div id="sliderWrapper" class="d-flex transition-slide">
+            <div id="filters" class="">
+                <div class="row row-cols-2 g-1 pt-2">
+                    <div class="col-7">
+                        <select
+                                hx-post="{{ path(path) }}"
+                                hx-target="{{ target }}"
+                                hx-include="[name='school'],[name='year'],[name='order_by'],[name='order_direction'],[name='search_query'],[name='_csrf_token']"
+                                hx-trigger="change"
+                                class="form-select select-single" name="school" aria-label="Filter">
+                            <option value="" selected>Zuletzt besucht</option>
+                            <option value="all">Alle Schulen</option>
+                            {% for school in used_schools %}
+                                <option value="{{ school.id }}">{{ school.title }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="col-5">
+                        <select
+                                hx-post="{{ path(path) }}"
+                                hx-target="{{ target }}"
+                                hx-include="[name='school'],[name='year'],[name='order_by'],[name='order_direction'],[name='search_query'],[name='_csrf_token']"
+                                hx-trigger="change" class="form-select select-single" name="year" aria-label="Jahrgang">
+                            <option value="" selected>Alle Jahrgänge</option>
+                            {% for year in used_out_years %}
+                                <option value="{{ year.outYear }}">{{ year.outYear }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                </div>
+
+            </div>
+            <div id="sort" class="">
+                <div class="row row-cols-2 g-1 pt-2">
+                    <div class="col-7">
+                        <select
+                                hx-post="{{ path(path) }}"
+                                hx-target="{{ target }}"
+                                hx-include="[name='school'],[name='year'],[name='order_by'],[name='order_direction'],[name='search_query'],[name='_csrf_token']"
+                                hx-trigger="change" class="form-select select-single" name="order_by"
+                                aria-label="Sortieren nach">
+                            <option value="school" selected>Schule</option>
+                            <option value="year">Jahrgang</option>
+                            <option value="firstname">Vorname</option>
+                            <option value="lastname">Nachname</option>
+                        </select>
+                    </div>
+                    <div class="col-5">
+                        <select hx-post="{{ path('api_alumni_get') }}" hx-target="#target"
+                                hx-include="[name='school'],[name='year'],[name='order_by'],[name='order_direction'],[name='search_query'],[name='_csrf_token']"
+                                hx-trigger="change" class="form-select select-single" name="order_direction"
+                                aria-label="Sortierreihenfolge">
+                            <option value="asc" selected>aufwärts</option>
+                            <option value="desc">abwärts</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div id="search" class="">
+                <div class="row  g-1 pt-2">
+                    <div class="col-12">
+                        <div class="position-relative">
+                            <input list="results"
+                                   hx-post="{{ path(path) }}"
+                                   hx-target="{{ target }}"
+                                   hx-include="[name='school'],[name='year'],[name='order_by'],[name='order_direction'],[name='search_query'],[name='_csrf_token']"
+                                   hx-trigger="keyup changed delay:500ms" type="search" class="form-control pe-5"
+                                   name="search_query" placeholder="Name" aria-label="Personensuche">
+                            <datalist id="results">
+                                <option value="Häufige Suche 1">
+                                <option value="Häufige Suche 2">
+                            </datalist>
+                            <input type="hidden" name="_csrf_token" value="{{ csrf_token('api_alumni_get') }}">
+                            <button
+                                    hx-post="{{ path(path) }}"
+                                    hx-target="{{ target }}"
+                                    hx-include="[name='school'],[name='year'],[name='order_by'],[name='order_direction'],[name='search_query'],[name='_csrf_token']"
+                                    hx-trigger="click" type="submit"
+                                    class="btn btn-light bg-transparent position-absolute"
+                                    style="right: 8px; top: 4px; padding: .25rem"
+                            >
+                                <i class="ti ti-search"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

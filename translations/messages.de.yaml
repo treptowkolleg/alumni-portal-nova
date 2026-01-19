@@ -1,0 +1,77 @@
+Subjects: Fächer
+Subject: Fach
+Schools: Schulen
+School: Schule
+Universities: Hochschulen
+University: Hochschule
+Users: Benutzer
+User: Benutzer
+AlumniProfiles: Alumni-Profile
+Alumni Profiles: Alumni-Profile
+AlumniProfile: Alumni-Profil
+Firstname: Vorname
+Lastname: Nachname
+Nickname: Spitzname
+Email: E-Mail-Adresse
+Display Name: Anzeigename
+FULL: Vollständig
+FIRSTNAME: Vorname N.
+LASTNAME: V. Nachname
+Is Verified: Verifiziert
+Is Active: Aktiv
+Is Blocked: Blockiert
+Is Deleted: Gelöscht
+ID: Nr.
+Type: Typ
+Network State: Netzwerkstatus
+STATE_PUBLIC: Öffentlich
+STATE_CLOSED: Nur für verifizierte Alumni
+STATE_PRIVATE: Nur eigene Schule
+In Year: Immatrikulation
+Out Year: Exmatrikulation
+Advanced Courses: Leistungskurse
+Favorite Subjects: Lieblingsfächer
+Created: Erstellt
+Updated: Aktualisiert
+STUDENT: Lernende
+TEACHER: Lehrkräfte
+EMPLOYEE: Angestellte
+Title: Titel
+SubTitle: Untertitel
+Short Title: Kurztitel
+Label: Name
+Slug: Maschinenname
+Alumni: Alumni
+County: Bundesland
+City: Stadt
+District: Bezirk
+Sub District: Ortsteil
+Plz: PLZ
+Street: Straße
+Website: Webseite
+Title Sound Ex: Titel-Sound-Expression
+DRAFT: Entwurf
+REVIEWED: Freigabe beantragt
+PUBLISHED: Freigegeben
+ToReview: Freigabe beantragen
+ToPublish: Freigeben
+ToDraft: Zurückstellen
+DEFERRED: Zurückgestellt
+deferred: Zurückgestellt
+draft: Entwurf
+reviewed: Freigabe beantragt
+published: Freigegeben
+Category: Kategorie
+Content: Inhalt
+Description: Beschreibung
+Posts: Beiträge
+Workflow: Status
+BlogPosts: Blog-Beiträge
+BlogPost: Blog-Beitrag
+BlogTypes: Beitragstypen
+BlogType: Beitragstyp
+BlogCategories: Kategorien
+BlogCategory: Kategorie
+Location: PLZ
+Location.State: Bundesland
+Location.County: Landkreis

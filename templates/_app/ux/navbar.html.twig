@@ -1,0 +1,13 @@
+<nav id="navbar-bottom" class="site-header navbar fixed-bottom border-top py-0 pad">
+    <div class="container g-0">
+        <div class="w-100">
+            <ul class="navbar-nav flex-grow-1 flex-row justify-content-evenly fw-bolder">
+                <li class="nav-item"><a class="nav-link d-flex align-items-center p-3 {{ active_nav == 'school' ? 'active' }}" href="#" aria-label="Schulen"><i class="fs-4 ti ti-building"></i><div class="ms-2 fs-6 d-none d-md-inline">Schulen</div></a></li>
+                <li class="nav-item"><a class="nav-link d-flex align-items-center p-3 {{ active_nav == 'event' ? 'active' }}" href="#" aria-label="Veranstaltungen"><i class="fs-4 ti ti-calendar-event"></i><div class="ms-2 fs-6 d-none d-md-inline">Events</div></a></li>
+                <li class="nav-item"><a class="nav-link d-flex align-items-center p-3 {{ active_nav == 'home' ? 'active' }}" href="{{ path('blog_index') }}" aria-label="Home"><i class="fs-4 ti ti-home"></i><div class="ms-2 fs-6 d-none d-md-inline">Home</div></a></li>
+                <li class="nav-item"><a class="nav-link d-flex align-items-center p-3 {{ active_nav == 'alumni' ? 'active' }}" href="{{ path('alumni_index') }}" aria-label="Alumni"><i class="fs-4 ti ti-school"></i><div class="ms-2 fs-6 d-none d-md-inline">Alumni</div></a></li>
+                <li class="nav-item"><a class="nav-link d-flex align-items-center p-3 {{ active_nav == 'profile' ? 'active' }}" href="#" aria-label="Profil"><i class="fs-4 ti ti-user"></i><div class="ms-2 fs-6 d-none d-md-inline">Profil</div></a></li>
+            </ul>
+        </div>
+    </div>
+</nav>

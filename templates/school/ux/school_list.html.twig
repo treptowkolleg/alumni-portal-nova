@@ -1,0 +1,5 @@
+<ul>
+    {% for school in schools %}
+        <li>{{ school.title }} ({{ school.distance|round(1, 'floor') }} km)</li>
+    {% endfor %}
+</ul>
